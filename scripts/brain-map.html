@@ -10,7 +10,10 @@
   2. One <script type="text/markdown" data-path="..."> block per .md file, between
      FILES START and FILES END at the bottom. Paste each file's text exactly as it is.
      The only change: write </script as <\/script if it appears inside a file.
-  The page works out the links, colors and sizes itself. Steps: skills/brain-map/SKILL.md
+  The page works out the links, colors, sizes and layout itself. Steps: skills/brain-map/SKILL.md
+  Layout: the core files (AGENTS.md, STATE.md, DECISIONS.md, DESIGN.md and context/) are pinned in the
+  centre and drawn big. Skills and notes orbit around them in clusters by folder. The Notes button hides
+  every note, so the core system is one click away.
 -->
 <script id="brain-style" type="application/json">
 {
@@ -121,10 +124,11 @@
 </div>
 <div id="tools" class="hud">
   <input id="search" class="glass" type="search" placeholder="Find a file…" aria-label="Find a file">
+  <button id="notes" class="glass" type="button" aria-pressed="true" title="Hide notes to see the core system (N)"><span></span>Notes</button>
   <button id="spin" class="glass" type="button" aria-pressed="true"><span></span>Orbit</button>
 </div>
 <div id="legend" class="hud"></div>
-<div id="hint" class="hud">Drag to turn · Scroll to zoom · Click a file to read it</div>
+<div id="hint" class="hud">Drag to turn · Scroll to zoom · Click a file to read it · N hides notes</div>
 <div id="tip" class="glass"></div>
 <aside id="panel" class="glass" aria-label="File">
   <header>
@@ -224,6 +228,23 @@
     if (top === "skills") return "skills";
     return "other";
   };
+  // Core files are the system itself. They stay big and pinned in the centre however many notes you add.
+  const CORE_ROOT = new Set(["agents.md", "state.md", "decisions.md", "design.md"]);
+  const tierFor = rel => {
+    const parts = rel.split("/"), top = parts[0].toLowerCase();
+    if (parts.length === 1) return CORE_ROOT.has(top) ? "core" : "note";
+    if (top === "context") return "core";
+    if (top === "skills") return "skill";
+    return "note";
+  };
+  // Everything else orbits in clusters, one per folder (notes/people, notes/projects, skills, ...).
+  const clusterFor = rel => {
+    const parts = rel.split("/");
+    if (tierFor(rel) === "core") return "core";
+    if (parts.length === 1) return "loose";
+    if (parts[0].toLowerCase() === "skills") return "skills";
+    return parts.slice(0, Math.min(parts.length - 1, 2)).join("/").toLowerCase();
+  };
   const labelFor = (rel, text) => {
     const folder = dir(rel).split("/").pop();
     if (stem(rel).startsWith("_template")) return `${folder} template`;
@@ -257,7 +278,7 @@
     groups,
     font,
     nodes: [...files.keys()].sort().map(rel => ({
-      id: rel, label: labelFor(rel, files.get(rel)), group: groupFor(rel),
+      id: rel, label: labelFor(rel, files.get(rel)), group: groupFor(rel), tier: tierFor(rel), cluster: clusterFor(rel),
       template: stem(rel).startsWith("_template"), degree: degree.get(rel), text: files.get(rel).slice(0, 20000),
     })),
     links: linkList,
@@ -299,16 +320,65 @@ data.links.forEach(l => { neighbors.get(l.source).add(l.target); neighbors.get(l
 
 document.title = data.name;
 document.getElementById("stats").innerHTML =
-  `<b>${data.nodes.length}</b> files &nbsp;·&nbsp; <b>${data.links.length}</b> connections &nbsp;·&nbsp; ${data.built}`;
+  `<b>${data.nodes.length}</b> files &nbsp;·&nbsp; <b>${data.nodes.filter(n => n.tier === "core").length}</b> core &nbsp;·&nbsp; <b>${data.links.length}</b> connections &nbsp;·&nbsp; ${data.built}`;
 
 const colorOf = id => (groups[byId.get(id).group] || groups.other).color;
 const groupName = id => (groups[byId.get(id).group] || groups.other).name;
 const linkId = end => typeof end === "object" ? end.id : end;
-const radius = n => 2.2 + Math.sqrt(n.degree) * 1.6;
+// Size by type, not by how many links a file has, so the core files stay big as notes pile up.
+const SIZE = { core: 7, skill: 3.4, note: 2.3 };
+const radius = n => (n.id === "AGENTS.md" ? 9 : SIZE[n.tier] || SIZE.note) * (n.template ? 0.8 : 1);
+const LABEL = { core: 4, skill: 3, note: 2.6 };
 
-// Labels: all of them for a small brain, only the busiest files for a big one.
-const ranked = [...data.nodes].sort((a, b) => b.degree - a.degree);
-const alwaysLabeled = new Set((data.nodes.length <= 40 ? ranked : ranked.slice(0, 14)).map(n => n.id));
+// Labels: core files and skills always; notes all for a small brain, only the busiest for a big one.
+const notes = data.nodes.filter(n => n.tier === "note").sort((a, b) => b.degree - a.degree);
+const alwaysLabeled = new Set([
+  ...data.nodes.filter(n => n.tier !== "note"),
+  ...(notes.length <= 30 ? notes : notes.slice(0, 10)),
+].map(n => n.id));
+
+// Pin the core files in the centre: AGENTS.md in the middle, the rest on a tilted ring around it.
+const pins = new Map();
+(() => {
+  const core = data.nodes.filter(n => n.tier === "core");
+  const hub = core.find(n => n.id === "AGENTS.md");
+  const ring = core.filter(n => n !== hub);
+  if (hub) pins.set(hub.id, { x: 0, y: 0, z: 0 });
+  const R = 34 + 3 * ring.length;
+  ring.forEach((n, i) => {
+    const a = (i / ring.length) * Math.PI * 2 - Math.PI / 2;
+    pins.set(n.id, { x: R * Math.cos(a), y: R * Math.sin(a) * 0.35, z: R * Math.sin(a) * 0.94 });
+  });
+})();
+
+// Each cluster of skills or notes gets its own spot around the core, spread over a sphere.
+const anchors = new Map();
+(() => {
+  const counts = new Map();
+  data.nodes.filter(n => n.tier !== "core").forEach(n => counts.set(n.cluster, (counts.get(n.cluster) || 0) + 1));
+  const keys = [...counts.keys()].sort((a, b) => (a === "skills" ? -1 : b === "skills" ? 1 : a.localeCompare(b)));
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  keys.forEach((key, i) => {
+    const y = keys.length === 1 ? 0.3 : 1 - (i / (keys.length - 1)) * 2 * 0.8 - 0.2;
+    const r = Math.sqrt(1 - y * y), t = i * golden + 0.6;
+    const dist = (key === "skills" ? 100 : 150) + 6 * Math.sqrt(counts.get(key));
+    anchors.set(key, { x: Math.cos(t) * r * dist, y: y * dist * 0.8, z: Math.sin(t) * r * dist });
+  });
+})();
+function clusterForce(strength) {
+  let nodes = [];
+  function force(alpha) {
+    for (const n of nodes) {
+      const a = anchors.get(n.cluster);
+      if (!a) continue;
+      n.vx += (a.x - n.x) * strength * alpha;
+      n.vy += (a.y - n.y) * strength * alpha;
+      n.vz += (a.z - n.z) * strength * alpha;
+    }
+  }
+  force.initialize = ns => { nodes = ns; };
+  return force;
+}
 
 // A soft round glow, drawn once and shared by every node.
 const glowTexture = (() => {
@@ -337,7 +407,7 @@ function makeNode(n) {
     map: glowTexture, color, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   halo.scale.set(r * 5, r * 5, 1);
-  const label = new SpriteText(n.label, n.id === "AGENTS.md" ? 4.2 : 3, "rgba(237,235,230,0.78)");
+  const label = new SpriteText(n.label, n.id === "AGENTS.md" ? 5 : LABEL[n.tier] || LABEL.note, n.tier === "core" ? "rgba(237,235,230,0.95)" : "rgba(237,235,230,0.72)");
   label.fontFace = `"${data.font}", system-ui, sans-serif`;
   label.fontWeight = "500";
   label.position.y = r + 5;
@@ -348,6 +418,8 @@ function makeNode(n) {
 }
 
 const hidden = new Set();
+let notesOff = false;
+const visible = id => { const n = byId.get(id); return !hidden.has(n.group) && !(notesOff && n.tier === "note"); };
 let focused = null, hovered = null;
 
 function litSet() {
@@ -375,7 +447,7 @@ const touches = (l, ids) => ids.some(id => id && (id === linkId(l.source) || id 
 const graph = ForceGraph3D({ controlType: "orbit" })(document.getElementById("graph"))
   .backgroundColor(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#050608")
   .showNavInfo(false)
-  .graphData({ nodes: data.nodes.map(n => ({ ...n })), links: data.links.map(l => ({ ...l })) })
+  .graphData({ nodes: data.nodes.map(n => ({ ...n, ...(pins.has(n.id) ? { fx: pins.get(n.id).x, fy: pins.get(n.id).y, fz: pins.get(n.id).z } : {}) })), links: data.links.map(l => ({ ...l })) })
   .nodeId("id")
   .enableNodeDrag(false)
   .warmupTicks(160)
@@ -383,8 +455,8 @@ const graph = ForceGraph3D({ controlType: "orbit" })(document.getElementById("gr
   .nodeVal(n => radius(n) ** 2 / 16)
   .nodeLabel(() => "")
   .nodeThreeObject(makeNode)
-  .nodeVisibility(n => !hidden.has(n.group))
-  .linkVisibility(l => !hidden.has(byId.get(linkId(l.source)).group) && !hidden.has(byId.get(linkId(l.target)).group))
+  .nodeVisibility(n => visible(n.id))
+  .linkVisibility(l => visible(linkId(l.source)) && visible(linkId(l.target)))
   .linkOpacity(0.22)
   .linkCurvature(0.12)
   .linkColor(l => {
@@ -406,8 +478,13 @@ const graph = ForceGraph3D({ controlType: "orbit" })(document.getElementById("gr
   .onNodeClick(n => open(n.id))
   .onBackgroundClick(() => close());
 
+graph.d3Force("center", null);
 graph.d3Force("charge").strength(-70);
-graph.d3Force("link").distance(l => 26 + 4 * Math.min(byId.get(linkId(l.source)).degree, byId.get(linkId(l.target)).degree));
+graph.d3Force("cluster", clusterForce(0.09));
+// Links inside a cluster hold it together; links out to the core or another cluster stay loose,
+// so the clusters keep their own spots instead of collapsing onto the centre.
+const sameCluster = l => byId.get(linkId(l.source)).cluster === byId.get(linkId(l.target)).cluster;
+graph.d3Force("link").distance(l => sameCluster(l) ? 24 : 60).strength(l => sameCluster(l) ? 0.5 : 0.03);
 
 
 // Faint dust in the background for depth.
@@ -478,18 +555,29 @@ function showTip(n) {
 
 // Side panel.
 const panel = document.getElementById("panel");
+// Opening a hidden file (from search or the panel) shows it again first.
+function reveal(id) {
+  const n = byId.get(id);
+  if (visible(id)) return;
+  if (notesOff && n.tier === "note") setNotes(true);
+  hidden.delete(n.group);
+  legend.querySelectorAll("button").forEach(b => { if (b.dataset.group === n.group) b.setAttribute("aria-pressed", "true"); });
+  graph.nodeVisibility(graph.nodeVisibility()).linkVisibility(graph.linkVisibility());
+}
 function open(id) {
   const n = byId.get(id);
   if (!n) return;
+  reveal(id);
   focused = id;
   setSpin(false);
   refresh();
   tip.style.opacity = 0;
   const live = graph.graphData().nodes.find(x => x.id === id);
   if (live && live.x !== undefined) {
-    const len = Math.hypot(live.x, live.y, live.z) || 1, dist = 150;
+    const len = Math.hypot(live.x, live.y, live.z), dist = 150;
+    const d = len > 1 ? { x: live.x / len, y: live.y / len, z: live.z / len } : { x: 0, y: 0.25, z: 0.97 };
     graph.cameraPosition(
-      { x: live.x + (live.x / len) * dist, y: live.y + (live.y / len) * dist, z: live.z + (live.z / len) * dist },
+      { x: live.x + d.x * dist, y: live.y + d.y * dist, z: live.z + d.z * dist },
       { x: live.x, y: live.y, z: live.z }, 1000);
   }
   const tag = document.getElementById("tag");
@@ -536,6 +624,7 @@ Object.entries(groups).filter(([key]) => present.has(key)).forEach(([key, g]) =>
   b.type = "button";
   b.className = "glass";
   b.setAttribute("aria-pressed", "true");
+  b.dataset.group = key;
   b.innerHTML = `<i style="background:${g.color};box-shadow:0 0 8px ${g.color}"></i>`;
   b.append(g.name);
   const count = document.createElement("em");
@@ -547,6 +636,21 @@ Object.entries(groups).filter(([key]) => present.has(key)).forEach(([key, g]) =>
     graph.nodeVisibility(graph.nodeVisibility()).linkVisibility(graph.linkVisibility());
   });
   legend.append(b);
+});
+
+// Notes button: hide every note to see the core system, show them again to see it all.
+const notesButton = document.getElementById("notes");
+if (!notes.length) notesButton.style.display = "none";
+function setNotes(on) {
+  notesOff = !on;
+  notesButton.setAttribute("aria-pressed", String(on));
+  if (notesOff && focused && byId.get(focused).tier === "note") close();
+  graph.nodeVisibility(graph.nodeVisibility()).linkVisibility(graph.linkVisibility());
+}
+notesButton.addEventListener("click", () => setNotes(notesOff));
+document.addEventListener("keydown", e => {
+  if (e.key.toLowerCase() !== "n" || e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+  setNotes(notesOff);
 });
 
 // Search jumps to the first match.
