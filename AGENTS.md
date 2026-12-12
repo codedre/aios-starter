@@ -14,6 +14,8 @@ This file is a map. It says where things are, not what they say. Read the file i
 
 Stop there unless the task needs more.
 
+If `context/me.md` is still blank, offer to run `skills/interview-me/` before anything else.
+
 ## Where things are
 
 | You need | Go to |
@@ -22,19 +24,16 @@ Stop there unless the task needs more.
 | Why something is the way it is | `DECISIONS.md` (newest first; don't reopen a settled call) |
 | A person, company or project | `notes/`, one page each |
 | Something I dumped to look at later | `inbox.md` |
+| Filling in this folder, or "interview me" | `skills/interview-me/SKILL.md` |
+| How anything I make should look | `DESIGN.md` (fill it in with `skills/design-guide/`) |
 | How to do a recurring job | `skills/<name>/SKILL.md` |
 
 If you had to search for something that should have been in this table, add the row.
 
 ## The team
 
-Route work by who owns it. The orchestrator hands work out, checks it and reports back to me.
-
-| Agent | Owns |
-|---|---|
-| [Orchestrator name] | Takes every request, hands it to the right agent, checks the result, reports to me |
-| [Inbox agent name] | My email and calendar: sorts, summarizes, drafts. Never sends |
-| [Research agent name] | Finds things out and writes them up in `notes/` |
+*This is where your agent team gets built out later. For now, one agent does everything. When
+you add an agent, list it here with the one job it owns, and give each agent just one job.*
 
 ## When you finish a task
 
