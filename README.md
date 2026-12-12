@@ -72,7 +72,7 @@ You don't need to open these yourself. Your AI reads and updates them.
 | `context/rules.md` | Your rules, like "nothing leaves without my yes" |
 | `STATE.md` | What's happening right now: what's live, what's stuck, what's next |
 | `DECISIONS.md` | Choices you've made and why, so your AI stops asking again |
-| `DESIGN.md` | Your look: colors, fonts and the words you use |
+| `DESIGN.md` | Your brand guide: colors, fonts, logo, voice and the words you use |
 | `inbox.md` | Ideas and to-dos to look at later |
 | `notes/` | One page per person, company or project |
 | `skills/` | Saved steps for jobs you do more than once |
@@ -87,7 +87,7 @@ Say the skill's name to your AI, like "Run make-reel".
 | Skill | What it does |
 |---|---|
 | `interview-me` | Asks you questions and fills in this folder |
-| `design-guide` | Turns your website or brand into `DESIGN.md` |
+| `design-guide` | Writes your brand guide into `DESIGN.md`, from your website, your brand or a few questions |
 | `make-reel` | Turns raw phone clips into a short video with captions in your brand colors and B-roll. Then makes five versions with different hooks to post as trial reels |
 | `ig-reel` | Writes a Reel from one idea: three hooks, scored, then the script and on-screen text |
 | `ig-caption` | Writes the caption and shows you what people see before "... more" |
