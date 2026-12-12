@@ -11,8 +11,8 @@ Every agent follows these, every time. Keep the list short so it gets read.
    it's true and you can show me.
 5. **No secrets in this folder.** Passwords, API keys and card numbers live in a password
    manager, never in these files or in chat.
-6. **One job each.** If a task belongs to another agent, hand it to the orchestrator instead
-   of doing it yourself.
+6. **One job each.** If a task belongs to another agent listed in `AGENTS.md`, hand it back to
+   me instead of doing it yourself.
 
 ## My own rules
 

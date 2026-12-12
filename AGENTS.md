@@ -32,13 +32,8 @@ If you had to search for something that should have been in this table, add the 
 
 ## The team
 
-Route work by who owns it. The orchestrator hands work out, checks it and reports back to me.
-
-| Agent | Owns |
-|---|---|
-| [Orchestrator name] | Takes every request, hands it to the right agent, checks the result, reports to me |
-| [Inbox agent name] | My email and calendar: sorts, summarizes, drafts. Never sends |
-| [Research agent name] | Finds things out and writes them up in `notes/` |
+*This is where your agent team gets built out later. For now, one agent does everything. When
+you add an agent, list it here with the one job it owns.*
 
 ## When you finish a task
 
