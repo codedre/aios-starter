@@ -25,6 +25,7 @@ If `context/me.md` is still blank, offer to run `skills/interview-me/` before an
 | A person, company or project | `notes/`, one page each |
 | Something I dumped to look at later | `inbox.md` |
 | Filling in this folder, or "interview me" | `skills/interview-me/SKILL.md` |
+| How anything I make should look | `DESIGN.md` (fill it in with `skills/design-guide/`) |
 | How to do a recurring job | `skills/<name>/SKILL.md` |
 
 If you had to search for something that should have been in this table, add the row.

@@ -17,6 +17,7 @@ starting over.
 | `context/rules.md` | The rules that never change, like "nothing goes out without my yes" | Rarely |
 | `STATE.md` | What's true right now: what's live, what's stuck, what's next | Every week or so |
 | `DECISIONS.md` | Calls you've made and why, so agents stop asking again | When you decide something |
+| `DESIGN.md` | How everything you make should look: colors, fonts, words | When your brand changes |
 | `inbox.md` | Ideas and to-dos you dump to look at later | All the time |
 | `notes/` | One page per person, company or project | As you learn things |
 | `skills/` | One folder per job you've explained more than once | When a job repeats |
@@ -24,19 +25,32 @@ starting over.
 
 ## Your first 10 minutes
 
-1. **Put the folder where your agent can read it.** See "Where to keep it" below. On a phone,
-   that's a Project in the Claude or ChatGPT app.
-2. **Let it interview you.** Paste one of these into a chat that can see the folder:
-   - **New to AI, or starting clean:** "Read AGENTS.md and run the interview-me skill. Ask me
-     one question at a time."
-   - **Already use ChatGPT or Claude:** "Read AGENTS.md. Using everything you already know about
-     me from our past chats and memory, fill in this folder: who I am, what I run, how I talk, my
-     rules, what I'm working on, and the calls I've made. Mark anything you guessed. Then
-     interview me only about what's still blank."
-3. **Save what it wrote.** If your agent can write files, it already did. In a phone or chat
-   app, it gives you each finished file: save each one into your Project in place of the blank.
-4. **Test it.** In a new chat, ask: "Read AGENTS.md and tell me who I am and what's stuck." If
+1. **Download it and put it on your desktop.** On this page, tap **Code**, then **Download
+   ZIP**. Open the ZIP and move the folder to your desktop.
+2. **Point your AI at the folder.** In the AI app you already use, make a project and point it
+   at this folder: a Claude Cowork project, or a project in Codex (in the ChatGPT app). See
+   "Where to keep it" below for phones and other apps.
+3. **Jump-start it with what your AI already knows.** If you already use ChatGPT or Claude, it
+   knows a lot about you. Paste this:
+
+   > Read AGENTS.md. Using everything you already know about me from our past chats and memory,
+   > fill in this folder: who I am, what I run, how I talk, my rules, what I'm working on, and
+   > the calls I've made. Mark anything you guessed. Then run the interview-me skill and ask me
+   > only about what's still blank.
+
+   New to AI, or want a clean start? Paste this instead: "Read AGENTS.md and run the
+   interview-me skill. Ask me one question at a time."
+4. **Add your style.** If you have a design system, a website or a brand guide, paste this:
+
+   > Read AGENTS.md and run the design-guide skill. Here's my [website link / brand guide].
+   > Turn it into my design guide in DESIGN.md.
+
+   No brand yet? Just say "run the design-guide skill" and it interviews you.
+5. **Test it.** In a new chat, ask: "Read AGENTS.md and tell me who I am and what's stuck." If
    the answer is right, it works.
+
+If your agent can't write files (most phone and chat apps), it gives you each finished file
+instead: save each one into your project in place of the blank one.
 
 Later, fill in the team table in `AGENTS.md` once you have more than one agent, and add a rule
 to `context/rules.md` every time an agent does something you didn't want.
@@ -48,10 +62,11 @@ Pick one. You can move later.
 - **On your phone (Claude or ChatGPT app):** download the ZIP (on this page: **Code**, then
   **Download ZIP**), tap it in your Files app to unzip it, then make a Project in the app and
   add five files: `AGENTS.md`, `STATE.md`, `DECISIONS.md`, `context/me.md` and
-  `context/rules.md`. Five files fits the free ChatGPT plan. Your agent can read them but can't
+  `context/rules.md`, plus `DESIGN.md` when you get to your style. Free ChatGPT holds five
+  files per project, so there, put your finished design guide in the project's instructions. Your agent can read them but can't
   save changes back, so when it updates a file, save the new version into the Project yourself.
-- **ChatGPT or Claude on a computer:** unzip the folder on your desktop, then make a project
-  in Codex (in the ChatGPT app) or Claude Cowork that points at the folder. The agent writes
+- **ChatGPT or Claude on a computer:** keep the folder on your desktop, then make a project in
+  Codex (in the ChatGPT app) or Claude Cowork that points at the folder. The agent writes
   straight into the files, and can draw on your past chats where the app's memory is on.
 - **Grok Bot:** keep the folder on the Bots' shared computer, or in a private GitHub repo the
   Bots can read. In each Bot's instructions, add: "Before any task, read AGENTS.md in
