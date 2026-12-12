@@ -27,6 +27,7 @@ If `context/me.md` is still blank, offer to run `skills/interview-me/` before an
 | Filling in this folder, or "interview me" | `skills/interview-me/SKILL.md` |
 | How anything I make should look | `DESIGN.md` (fill it in with `skills/design-guide/`) |
 | How to do a recurring job | `skills/<name>/SKILL.md` |
+| Making a video or reel from clips | `skills/make-reel/SKILL.md` (Instagram writing: `skills/ig-reel/`, `ig-caption/`, `ig-human/`) |
 
 If you had to search for something that should have been in this table, add the row.
 
