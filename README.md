@@ -82,8 +82,9 @@ Ask your agent to "show me my brain". It runs the brain-map skill and makes one 
 `brain.html`, styled with your `DESIGN.md`. Double-click it to open it in your browser:
 nothing to install.
 
-It draws every file as a glowing dot and every link between files as a line, in 3D. Click a
-dot to read the file. It needs an internet connection to draw, and the page stays on your
+It draws every file as a glowing dot and every link between files as a line, in 3D. Your core
+files sit big in the middle, with notes orbiting in groups by folder. Click a dot to read the
+file, or press **Notes** to hide the notes and see just the core. It needs an internet connection to draw, and the page stays on your
 computer.
 
 ## Keep it small

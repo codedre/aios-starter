@@ -41,7 +41,13 @@ sizes by itself.
 ## What they'll see
 
 - Each file is a glowing dot, colored by what kind of file it is (who you are, rules, what's
-  true now, decisions, design, people, projects, skills). Busier files are bigger.
+  true now, decisions, design, people, projects, skills).
+- The core files sit big in the middle and stay there: `AGENTS.md`, `STATE.md`,
+  `DECISIONS.md`, `DESIGN.md` and everything in `context/`. Skills and notes orbit around
+  them, grouped by folder (people, projects, ideas and so on), so the core never gets lost as
+  notes pile up.
+- The **Notes** button (or the N key) hides every note and leaves the core system and skills.
+  Press it again to bring the notes back.
 - Lines are the links between files: markdown links, `[[wiki links]]`, and file paths in
   backticks. Hover a dot to light up its links. Click it to read the file in a side panel.
 - The legend at the bottom left hides or shows each kind of file. "Find a file" jumps to one.
@@ -58,6 +64,6 @@ sizes by itself.
 ## How you know it worked
 
 - `brain.html` opens and the title line shows a file count that matches how many files you
-  pasted in.
+  pasted in, and how many of them are core files.
 - If it shows "No files in this map yet", the file blocks are missing or outside
   `FILES START` and `FILES END`.
