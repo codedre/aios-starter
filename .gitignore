@@ -1,2 +1,5 @@
 brain.html
 .DS_Store
+
+# Videos and clips stay on your computer, not in Git
+videos/

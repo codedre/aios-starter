@@ -19,6 +19,11 @@ matches the AI you already pay for:
   [chatgpt.com/download](https://chatgpt.com/download) and sign in. You'll use **Codex** inside
   it. Codex comes with ChatGPT plans, but check that yours includes it.
 
+**Talk to it.** Talking is faster than typing. Use your app's dictation (the microphone in
+the chat box), or get [Handy](https://handy.computer/) if you want it in every app. It's free,
+works in any text box, works offline, and runs on Mac, Windows
+and Linux.
+
 Only have a phone? See [Using a phone](#using-a-phone) below.
 
 ## Set it up in 10 minutes
@@ -74,6 +79,38 @@ You don't need to open these yourself. Your AI reads and updates them.
 | `scripts/` | The page that draws your brain map (see below) |
 
 `CLAUDE.md` just points Claude to `AGENTS.md`, so every AI app reads the same thing.
+
+## Skills you get
+
+Say the skill's name to your AI, like "Run make-reel".
+
+| Skill | What it does |
+|---|---|
+| `interview-me` | Asks you questions and fills in this folder |
+| `design-guide` | Turns your website or brand into `DESIGN.md` |
+| `make-reel` | Turns raw phone clips into a short video with captions in your brand colors and B-roll. Then makes five versions with different hooks to post as trial reels |
+| `ig-reel` | Writes a Reel from one idea: three hooks, scored, then the script and on-screen text |
+| `ig-caption` | Writes the caption and shows you what people see before "... more" |
+| `ig-human` | Cleans AI-sounding words out of anything you're about to post |
+
+**One-time setup for video:** `make-reel` needs two free tools on your laptop, Node.js and
+FFmpeg, plus HeyGen's free HyperFrames skills. Your AI checks and walks you through it, and
+asks before it installs anything. Music isn't included: bring your own track, or use HeyGen's
+music library, which needs a free sign-in. Some voice and AI-video options cost credits; it asks
+before using those too.
+
+**Want a deeper editor?** Nate Herk's free [Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit)
+cuts silences and mistakes, times captions precisely and plans hooks. It's a bigger, separate
+install (Git, Node.js 22, FFmpeg and Chrome), so set it up after today if you want more.
+
+**The Instagram skills** work as soon as you open the folder. Their scoring tools need Python 3,
+which your AI can check for. They read your voice from `notes/instagram/voice.md`. Nothing gets
+posted for you: they write, you post.
+
+Credits: the Instagram skills are from Jake Schincariol's
+[instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT). Video
+editing is [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen (Apache 2.0).
+Details in `skills/THIRD-PARTY.md`.
 
 ## After today
 
