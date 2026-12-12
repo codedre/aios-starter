@@ -1,6 +1,6 @@
 ---
 name: make-reel
-description: Turn raw phone clips into a short captioned video in your brand colors, with B-roll and music, then make five versions with different hooks to post as trial reels. Use when someone drops clips in and says "make this a reel", "make an ad from these" or "give me hook versions".
+description: Turn raw phone clips into a short captioned video in your brand colors, with B-roll, then make five versions with different hooks to post as trial reels. Use when someone drops clips in and says "make this a reel", "make an ad from these" or "give me hook versions".
 ---
 
 # Make a reel from raw clips
@@ -24,8 +24,9 @@ from `ig-reel`.
    `videos/YYYY-MM-DD-<name>/clips/`. Video files stay out of Git (see `.gitignore`).
 2. Read `DESIGN.md` for colors, fonts and words, and `context/me.md` for who this is for.
 3. Follow the `hyperframes` skill: transcribe, add captions in the `DESIGN.md` colors, add
-   B-roll from their own clips first, and add music. Render a draft and look at the frames
-   yourself before you show it.
+   B-roll from their own clips first. Music isn't included: use a track they give you, or
+   ask before using HeyGen's music library (it needs a free sign-in). Render a draft and
+   look at the frames yourself before you show it.
 4. Show the draft. Change one thing at a time until they say it's right.
 
 ## Five hook versions (a good Monday job)

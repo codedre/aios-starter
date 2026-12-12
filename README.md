@@ -88,15 +88,20 @@ Say the skill's name to your AI, like "Run make-reel".
 |---|---|
 | `interview-me` | Asks you questions and fills in this folder |
 | `design-guide` | Turns your website or brand into `DESIGN.md` |
-| `make-reel` | Turns raw phone clips into a short video with captions in your brand colors, B-roll and music. Then makes five versions with different hooks to post as trial reels |
+| `make-reel` | Turns raw phone clips into a short video with captions in your brand colors and B-roll. Then makes five versions with different hooks to post as trial reels |
 | `ig-reel` | Writes a Reel from one idea: three hooks, scored, then the script and on-screen text |
 | `ig-caption` | Writes the caption and shows you what people see before "... more" |
 | `ig-human` | Cleans AI-sounding words out of anything you're about to post |
 
 **One-time setup for video:** `make-reel` needs two free tools on your laptop, Node.js and
 FFmpeg, plus HeyGen's free HyperFrames skills. Your AI checks and walks you through it, and
-asks before it installs anything. Some music, voice and AI-video options cost credits; it asks
+asks before it installs anything. Music isn't included: bring your own track, or use HeyGen's
+music library, which needs a free sign-in. Some voice and AI-video options cost credits; it asks
 before using those too.
+
+**Want a deeper editor?** Nate Herk's free [Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit)
+cuts silences and mistakes, times captions precisely and plans hooks. It's a bigger, separate
+install (Git, Node.js 22, FFmpeg and Chrome), so set it up after today if you want more.
 
 **The Instagram skills** work as soon as you open the folder. Their scoring tools need Python 3,
 which your AI can check for. They read your voice from `notes/instagram/voice.md`. Nothing gets
