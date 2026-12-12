@@ -13,9 +13,8 @@ One folder per skill, with a `SKILL.md` inside. Every skill answers four things:
 Start with `interview-me/`: it fills in the rest of the folder. `morning-brief/` is an example
 of a recurring job. Copy it to start your own.
 
-In Grok Bot you can also say "save this as a skill called [name]" after a job goes well,
-then type `/` to call it. Copy the saved steps into a folder here too, so other agent apps
-can use them.
+Some agent apps can save a skill for you after a job goes well. Copy the saved steps into a
+folder here too, so every agent app can use them.
 
 ## Skills in this folder
 

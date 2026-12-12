@@ -33,7 +33,7 @@ If you had to search for something that should have been in this table, add the 
 ## The team
 
 *This is where your agent team gets built out later. For now, one agent does everything. When
-you add an agent, list it here with the one job it owns.*
+you add an agent, list it here with the one job it owns, and give each agent just one job.*
 
 ## When you finish a task
 

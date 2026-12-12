@@ -1,12 +1,13 @@
 # Your AI operating system: starter folder
 
 Made by Andre Shonubi ([codedre](https://codedre.com)). Free to copy and make your own.
-Click **Use this template** at the top of this page to get your own private copy.
+Download it as a ZIP (steps below) and put the folder on your desktop. On GitHub? You can click
+**Use this template** at the top of this page instead to get your own private copy.
 
 This folder is a brain for your agents. It's plain text files that every agent reads before
 it starts working. Agents forget between conversations. This folder doesn't. And because it's
-just files, you can switch agent apps later (Grok Bot today, something else tomorrow) without
-starting over.
+just files, you can switch agent apps later (one app today, another tomorrow) without starting
+over.
 
 ## What's in here
 
@@ -52,7 +53,7 @@ starting over.
 If your agent can't write files (most phone and chat apps), it gives you each finished file
 instead: save each one into your project in place of the blank one.
 
-Later, fill in the team table in `AGENTS.md` once you have more than one agent, and add a rule
+Later, fill in the team section in `AGENTS.md` once you have more than one agent, and add a rule
 to `context/rules.md` every time an agent does something you didn't want.
 
 ## Where to keep it
@@ -68,11 +69,10 @@ Pick one. You can move later.
 - **ChatGPT or Claude on a computer:** keep the folder on your desktop, then make a project in
   Codex (in the ChatGPT app) or Claude Cowork that points at the folder. The agent writes
   straight into the files, and can draw on your past chats where the app's memory is on.
-- **Grok Bot:** keep the folder on the Bots' shared computer, or in a private GitHub repo the
-  Bots can read. In each Bot's instructions, add: "Before any task, read AGENTS.md in
-  [where the folder is] and follow it."
 - **Claude Code:** open Claude Code in this folder. It reads `CLAUDE.md`, which points to `AGENTS.md`.
 - **Codex and most other coding agents:** open them in this folder. They read `AGENTS.md` on their own.
+- **On GitHub:** click **Use this template** for a private copy, then clone it wherever your
+  agent runs.
 - **Several apps at once:** a private GitHub repo. Every app clones it, and each one pulls
   before it reads and pushes after it writes.
 
@@ -91,7 +91,8 @@ dot to read the file. It needs Python 3 and an internet connection, and the page
 ## Keep it small
 
 - One fact lives in one place. If two files disagree, fix one of them.
-- `STATE.md` is rewritten, not added to. Keep it under a page.
+- `STATE.md` holds only what's true now: update the lines that changed and the date. Keep it
+  under a page.
 - `DECISIONS.md` is added to, never edited. Newest on top.
 - No passwords, API keys or card numbers in here, ever. Use a password manager.
 - When an agent couldn't find something it needed, add a line to the table in `AGENTS.md`
