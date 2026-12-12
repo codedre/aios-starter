@@ -36,9 +36,6 @@ Only have a phone? See [Using a phone](#using-a-phone) below.
    > Fill in this folder with everything you already know about me from our past chats. Mark
    > what you guessed. Then run interview-me and ask me about what's still blank.
 
-   Comes back blank? Open a regular chat in the same app, ask "Tell me everything you know
-   about me", and paste that answer into your folder.
-
    New to AI, or want to start fresh? Paste this instead: "Run the interview-me skill. Ask me
    one question at a time."
 
