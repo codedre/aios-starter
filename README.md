@@ -31,12 +31,13 @@ Only have a phone? See [Using a phone](#using-a-phone) below.
    folder. Your AI can now read the files and fill them in.
 
 3. **Let your AI fill it in.** If you've used ChatGPT or Claude before, it already knows a lot
-   about you from your chats. First, in a regular chat in that app, ask "Tell me everything
-   you know about me" and copy the answer. Then go back to your folder and paste this, with the
-   answer under it:
+   about you. Paste this:
 
-   > Fill in this folder with what's below about me. Mark what you guessed. Then run
-   > interview-me and ask me about what's still blank.
+   > Fill in this folder with everything you already know about me from our past chats. Mark
+   > what you guessed. Then run interview-me and ask me about what's still blank.
+
+   Comes back blank? Open a regular chat in the same app, ask "Tell me everything you know
+   about me", and paste that answer into your folder.
 
    New to AI, or want to start fresh? Paste this instead: "Run the interview-me skill. Ask me
    one question at a time."
