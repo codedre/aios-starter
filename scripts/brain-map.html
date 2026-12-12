@@ -4,9 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your brain</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  BRAIN MAP TEMPLATE. An agent fills in two things, then saves this page as brain.html:
+  1. The style block below ("brain-style"), from DESIGN.md if it has colors and fonts.
+  2. One <script type="text/markdown" data-path="..."> block per .md file, between
+     FILES START and FILES END at the bottom. Paste each file's text exactly as it is.
+     The only change: write </script as <\/script if it appears inside a file.
+  The page works out the links, colors and sizes itself. Steps: skills/brain-map/SKILL.md
+-->
+<script id="brain-style" type="application/json">
+{
+  "name": "Your brain",
+  "background": "#050608",
+  "text": "#EDEBE6",
+  "muted": "#7E848E",
+  "accent": "#FFB01F",
+  "font": "Inter",
+  "mono": "JetBrains Mono",
+  "colors": []
+}
+</script>
 <style>
   :root {
     --bg: #050608;
@@ -19,7 +36,7 @@
     --mono: "JetBrains Mono", ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font, Inter, system-ui, sans-serif); overflow: hidden; -webkit-font-smoothing: antialiased; }
   #graph { position: fixed; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
   #graph.ready { opacity: 1; }
   #vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1;
@@ -99,7 +116,7 @@
 <div id="vignette"></div>
 <div id="title" class="hud">
   <div class="kicker">AI operating system</div>
-  <h1>Your brain</h1>
+  <h1 id="brain-name">Your brain</h1>
   <p id="stats"></p>
 </div>
 <div id="tools" class="hud">
@@ -120,7 +137,133 @@
 </aside>
 <div id="empty">Couldn't load the 3D library. Check your internet connection and reload.</div>
 
-<script id="brain-data" type="application/json">__BRAIN_DATA__</script>
+<!-- FILES START -->
+<!-- FILES END -->
+
+<script>
+// Reads the style and the pasted files, and works out the map. No libraries needed.
+(() => {
+  let style = {};
+  try { style = JSON.parse(document.getElementById("brain-style").textContent); } catch (e) { console.error("brain-style is not valid JSON", e); }
+  const css = document.documentElement.style;
+  const set = (k, v) => { if (typeof v === "string" && v.trim()) css.setProperty(k, v.trim()); };
+  set("--bg", style.background); set("--text", style.text); set("--muted", style.muted); set("--accent", style.accent);
+  const family = name => `"${name}", system-ui, sans-serif`;
+  const font = style.font || "Inter", mono = style.mono || "JetBrains Mono";
+  css.setProperty("--font", family(font));
+  css.setProperty("--mono", `"${mono}", ui-monospace, monospace`);
+  // Load the two fonts from Google Fonts. A font that isn't there falls back to the system font.
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "https://fonts.googleapis.com/css2?" + [font, mono].map(f => "family=" + encodeURIComponent(f).replace(/%20/g, "+") + ":wght@400;500;600").join("&") + "&display=swap";
+  document.head.appendChild(link);
+
+  const GROUPS = {
+    core: ["Front door", "#D9D2C3"], you: ["Who you are", "#FFB01F"], rules: ["Rules", "#FF5F57"],
+    state: ["What's true now", "#3DDC97"], decisions: ["Decisions", "#5AA9FF"], design: ["Design", "#F59E6B"],
+    inbox: ["Inbox", "#E6F35B"], people: ["People", "#FF7AC6"], projects: ["Projects", "#A98BFF"],
+    notes: ["Notes", "#9AA7B8"], skills: ["Skills", "#4FE0E8"], other: ["Other", "#6B717B"],
+  };
+  const brand = Array.isArray(style.colors) ? style.colors.filter(c => typeof c === "string" && c.trim()) : [];
+  const groups = {};
+  Object.entries(GROUPS).forEach(([key, [name, color]], i) => {
+    groups[key] = { name, color: brand.length && key !== "other" ? brand[i % brand.length] : color };
+  });
+
+  const SKIP_ROOT = new Set(["readme.md", "claude.md", "license.md", "contributing.md", "changelog.md"]);
+  const files = new Map();
+  document.querySelectorAll('script[type="text/markdown"][data-path]').forEach(el => {
+    const rel = el.dataset.path.replace(/^\.?\//, "");
+    const parts = rel.split("/");
+    if (parts.length === 1 && SKIP_ROOT.has(rel.toLowerCase())) return;
+    files.set(rel, el.textContent.replace(/^\n/, "").replace(/<\\\/script/gi, "</script"));
+  });
+
+  const base = p => p.split("/").pop();
+  const stem = p => base(p).replace(/\.[^.]*$/, "");
+  const dir = p => p.split("/").slice(0, -1).join("/");
+  const byStem = new Map();
+  for (const rel of files.keys()) {
+    const k = stem(rel).toLowerCase();
+    byStem.set(k, [...(byStem.get(k) || []), rel]);
+  }
+  const normalize = p => {
+    const out = [];
+    for (const part of p.split("/")) {
+      if (part === "..") out.pop();
+      else if (part && part !== ".") out.push(part);
+    }
+    return out.join("/");
+  };
+  const resolve = (ref, source) => {
+    ref = ref.split("#")[0].trim();
+    if (!ref || ref.includes("://") || ref.startsWith("mailto:") || /[<>\[\]{}*]/.test(ref)) return null;
+    const here = dir(source);
+    const bases = here ? ["", here + "/"] : [""];
+    if (ref.endsWith("/")) {
+      for (const b of bases) for (const index of ["README.md", "index.md"]) {
+        const c = normalize(b + ref + index);
+        if (files.has(c)) return c;
+      }
+      return null;
+    }
+    if (!ref.toLowerCase().endsWith(".md")) return null;
+    for (const b of bases) {
+      const c = normalize(b + ref);
+      if (files.has(c)) return c;
+    }
+    const m = byStem.get(stem(ref).toLowerCase()) || [];
+    return m.length === 1 ? m[0] : null;
+  };
+  const groupFor = rel => {
+    const parts = rel.split("/"), name = base(rel).toLowerCase();
+    if (parts.length === 1) return { "state.md": "state", "decisions.md": "decisions", "inbox.md": "inbox", "design.md": "design" }[name] || "core";
+    const top = parts[0].toLowerCase();
+    if (top === "context") return { "me.md": "you", "rules.md": "rules" }[name] || "you";
+    if (top === "notes") return parts.length > 2 && ["people", "projects"].includes(parts[1].toLowerCase()) ? parts[1].toLowerCase() : "notes";
+    if (top === "skills") return "skills";
+    return "other";
+  };
+  const labelFor = (rel, text) => {
+    const folder = dir(rel).split("/").pop();
+    if (stem(rel).startsWith("_template")) return `${folder} template`;
+    if (base(rel) === "SKILL.md") return folder;
+    if (["readme.md", "index.md"].includes(base(rel).toLowerCase()) && rel.includes("/")) return `${folder} index`;
+    const m = text.match(/^#\s+(.+)$/m);
+    if (m) {
+      const title = m[1].replace(/[:\s]*\[.*$/, "").trim();
+      if (title) return title.length <= 32 ? title : title.slice(0, 31) + "…";
+    }
+    return stem(rel);
+  };
+
+  const links = new Set();
+  const add = (a, b) => { if (b && a !== b) links.add([a, b].sort().join("\n")); };
+  for (const [source, text] of files) {
+    for (const m of text.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)) add(source, resolve(m[1], source));
+    for (const m of text.matchAll(/`([^`\s]+)`/g)) add(source, resolve(m[1], source));
+    for (const m of text.matchAll(/\[\[([^\]|#]+)/g)) {
+      const hit = byStem.get(m[1].trim().toLowerCase()) || [];
+      if (hit.length === 1) add(source, hit[0]);
+    }
+  }
+  const linkList = [...links].sort().map(k => { const [source, target] = k.split("\n"); return { source, target }; });
+  const degree = new Map([...files.keys()].map(k => [k, 0]));
+  linkList.forEach(l => { degree.set(l.source, degree.get(l.source) + 1); degree.set(l.target, degree.get(l.target) + 1); });
+
+  window.BRAIN = {
+    name: style.name || "Your brain",
+    built: new Date().toLocaleString([], { month: "short", day: "numeric", year: "numeric" }),
+    groups,
+    font,
+    nodes: [...files.keys()].sort().map(rel => ({
+      id: rel, label: labelFor(rel, files.get(rel)), group: groupFor(rel),
+      template: stem(rel).startsWith("_template"), degree: degree.get(rel), text: files.get(rel).slice(0, 20000),
+    })),
+    links: linkList,
+  };
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.14/lib/marked.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js"></script>
 <script type="importmap">
@@ -146,13 +289,15 @@ try {
   throw err;
 }
 
-const data = JSON.parse(document.getElementById("brain-data").textContent);
+const data = window.BRAIN;
+if (!data.nodes.length) { document.getElementById("empty").textContent = "No files in this map yet. Ask your agent to run the brain-map skill."; document.getElementById("empty").style.display = "grid"; throw new Error("no files"); }
+document.getElementById("brain-name").textContent = data.name;
 const groups = data.groups;
 const byId = new Map(data.nodes.map(n => [n.id, n]));
 const neighbors = new Map(data.nodes.map(n => [n.id, new Set()]));
 data.links.forEach(l => { neighbors.get(l.source).add(l.target); neighbors.get(l.target).add(l.source); });
 
-document.title = `${data.name} · your brain`;
+document.title = data.name;
 document.getElementById("stats").innerHTML =
   `<b>${data.nodes.length}</b> files &nbsp;·&nbsp; <b>${data.links.length}</b> connections &nbsp;·&nbsp; ${data.built}`;
 
@@ -193,7 +338,7 @@ function makeNode(n) {
   }));
   halo.scale.set(r * 5, r * 5, 1);
   const label = new SpriteText(n.label, n.id === "AGENTS.md" ? 4.2 : 3, "rgba(237,235,230,0.78)");
-  label.fontFace = "Inter, system-ui, sans-serif";
+  label.fontFace = `"${data.font}", system-ui, sans-serif`;
   label.fontWeight = "500";
   label.position.y = r + 5;
   label.material.depthWrite = false;
@@ -228,7 +373,7 @@ function refresh() {
 const touches = (l, ids) => ids.some(id => id && (id === linkId(l.source) || id === linkId(l.target)));
 
 const graph = ForceGraph3D({ controlType: "orbit" })(document.getElementById("graph"))
-  .backgroundColor("#050608")
+  .backgroundColor(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#050608")
   .showNavInfo(false)
   .graphData({ nodes: data.nodes.map(n => ({ ...n })), links: data.links.map(l => ({ ...l })) })
   .nodeId("id")

@@ -22,7 +22,7 @@ over.
 | `inbox.md` | Ideas and to-dos you dump to look at later | All the time |
 | `notes/` | One page per person, company or project | As you learn things |
 | `skills/` | One folder per job you've explained more than once | When a job repeats |
-| `scripts/` | Small tools, like the brain map | Rarely |
+| `scripts/` | Templates for small tools, like the brain map | Rarely |
 
 ## Your first 10 minutes
 
@@ -78,15 +78,13 @@ Pick one. You can move later.
 
 ## See your brain (on a computer)
 
-Ask any agent to "show me my brain", or run this yourself from the folder:
-
-```bash
-python3 scripts/brain-map.py --open
-```
+Ask your agent to "show me my brain". It runs the brain-map skill and makes one file,
+`brain.html`, styled with your `DESIGN.md`. Double-click it to open it in your browser:
+nothing to install.
 
 It draws every file as a glowing dot and every link between files as a line, in 3D. Click a
-dot to read the file. It needs Python 3 and an internet connection, and the page it makes
-(`brain.html`) stays on your computer.
+dot to read the file. It needs an internet connection to draw, and the page stays on your
+computer.
 
 ## Keep it small
 
