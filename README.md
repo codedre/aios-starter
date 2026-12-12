@@ -7,23 +7,36 @@ before it helps you, so you stop explaining yourself every time. AI apps forget 
 This folder doesn't. And because it's just files, you can switch AI apps later and keep
 everything.
 
-## Set it up in 10 minutes
+## Before you start
 
-You need a computer and the AI app you already use (ChatGPT or Claude). On a phone? See
-[Using a phone](#using-a-phone) below.
+Get one AI desktop app on your computer and sign in. A laptop works best. Pick the one that
+matches the AI you already pay for:
+
+- **Claude:** download the Claude desktop app from [claude.com/download](https://claude.com/download)
+  and sign in. You'll use its **Code** tab (that's Claude Code, and you don't need to type any
+  commands). It needs a paid Claude plan (Pro or higher).
+- **ChatGPT:** download the ChatGPT desktop app from
+  [chatgpt.com/download](https://chatgpt.com/download) and sign in. You'll use **Codex** inside
+  it. Codex comes with ChatGPT plans, but check that yours includes it.
+
+Only have a phone? See [Using a phone](#using-a-phone) below.
+
+## Set it up in 10 minutes
 
 1. **Download the folder.** At the top of this page, click the green **Code** button, then
    **Download ZIP**. Open the ZIP file and drag the folder inside it to your desktop.
 
-2. **Connect your AI to the folder.** In your AI app, make a new project and pick this folder:
-   a Cowork project in the Claude app, or a Codex project in the ChatGPT app. Your AI can now
-   read the files and fill them in.
+2. **Open the folder in your desktop app.** In the Claude app, click the **Code** tab, then
+   **Open folder** and pick this folder. In the ChatGPT app, pick **Codex** and open this
+   folder. Your AI can now read the files and fill them in.
 
 3. **Let your AI fill it in.** If you've used ChatGPT or Claude before, it already knows a lot
-   about you. Paste this:
+   about you from your chats. First, in a regular chat in that app, ask "Tell me everything
+   you know about me" and copy the answer. Then go back to your folder and paste this, with the
+   answer under it:
 
-   > Fill in this folder with everything you already know about me from our past chats. Mark
-   > what you guessed. Then run interview-me and ask me about what's still blank.
+   > Fill in this folder with what's below about me. Mark what you guessed. Then run
+   > interview-me and ask me about what's still blank.
 
    New to AI, or want to start fresh? Paste this instead: "Run the interview-me skill. Ask me
    one question at a time."
@@ -39,11 +52,11 @@ You need a computer and the AI app you already use (ChatGPT or Claude). On a pho
 
    No brand yet? Just say "Run the design-guide skill" and it asks you a few questions instead.
 
-5. **Test it.** Start a new chat in the same project and ask: "Who am I, and what's stuck?" If
+5. **Test it.** Start a new chat on the same folder and ask: "Who am I, and what's stuck?" If
    the answer sounds like you, it works.
 
-If your AI can't save files (most phone and chat apps can't), it shows you each finished file
-instead. Save each one into your project in place of the blank one with the same name.
+Your desktop app saves your answers straight into the folder. If it asks before it changes a
+file, say yes.
 
 ## What's in the folder
 
@@ -74,6 +87,8 @@ You don't need to open these yourself. Your AI reads and updates them.
 
 ## Using a phone
 
+No computer handy? This works too.
+
 1. On this page, tap **Code**, then **Download ZIP**. Tap the ZIP in your Files app to unzip
    it.
 2. In the Claude or ChatGPT app, make a Project and add these files: `AGENTS.md`, `STATE.md`,
@@ -89,10 +104,8 @@ new version into the Project yourself.
 
 Pick one. You can move later.
 
-- **Claude Code:** open Claude Code in this folder. It reads `CLAUDE.md`, which points to
-  `AGENTS.md`.
-- **Codex and most other coding tools:** open them in this folder. They read `AGENTS.md` on
-  their own.
+- **Another coding tool** (Cursor, or Claude Code or Codex in a terminal): open it in this
+  folder. It reads `AGENTS.md` on its own (Claude Code reads `CLAUDE.md`, which points there).
 - **GitHub** (a website that stores folders like this one online, with their history): click
   **Use this template** at the top of this page for your own private copy, then copy it to
   wherever your AI runs.
