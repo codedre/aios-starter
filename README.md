@@ -1,101 +1,124 @@
 # Your AI operating system: starter folder
 
 Made by Andre Shonubi ([codedre](https://codedre.com)). Free to copy and make your own.
-Download it as a ZIP (steps below) and put the folder on your desktop. On GitHub? You can click
-**Use this template** at the top of this page instead to get your own private copy.
 
-This folder is a brain for your agents. It's plain text files that every agent reads before
-it starts working. Agents forget between conversations. This folder doesn't. And because it's
-just files, you can switch agent apps later (one app today, another tomorrow) without starting
-over.
+**What this is:** a folder of plain text notes about you and your business. Your AI reads it
+before it helps you, so you stop explaining yourself every time. AI apps forget between chats.
+This folder doesn't. And because it's just files, you can switch AI apps later and keep
+everything.
 
-## What's in here
+## Set it up in 10 minutes
 
-| File | What it holds | How often it changes |
-|---|---|---|
-| `AGENTS.md` | The front door. What to read first, where everything is, which agent owns what | When you add an agent or a folder |
-| `context/me.md` | Who you are, what you run, how you talk | Rarely |
-| `context/rules.md` | The rules that never change, like "nothing goes out without my yes" | Rarely |
-| `STATE.md` | What's true right now: what's live, what's stuck, what's next | Every week or so |
-| `DECISIONS.md` | Calls you've made and why, so agents stop asking again | When you decide something |
-| `DESIGN.md` | How everything you make should look: colors, fonts, words | When your brand changes |
-| `inbox.md` | Ideas and to-dos you dump to look at later | All the time |
-| `notes/` | One page per person, company or project | As you learn things |
-| `skills/` | One folder per job you've explained more than once | When a job repeats |
-| `scripts/` | Templates for small tools, like the brain map | Rarely |
+You need a computer and the AI app you already use (ChatGPT or Claude). On a phone? See
+[Using a phone](#using-a-phone) below.
 
-## Your first 10 minutes
+1. **Download the folder.** At the top of this page, click the green **Code** button, then
+   **Download ZIP**. Open the ZIP file and drag the folder inside it to your desktop.
 
-1. **Download it and put it on your desktop.** On this page, tap **Code**, then **Download
-   ZIP**. Open the ZIP and move the folder to your desktop.
-2. **Point your AI at the folder.** In the AI app you already use, make a project and point it
-   at this folder: a Claude Cowork project, or a project in Codex (in the ChatGPT app). See
-   "Where to keep it" below for phones and other apps.
-3. **Jump-start it with what your AI already knows.** If you already use ChatGPT or Claude, it
-   knows a lot about you. Paste this:
+2. **Connect your AI to the folder.** In your AI app, make a new project and pick this folder:
+   a Cowork project in the Claude app, or a Codex project in the ChatGPT app. Your AI can now
+   read the files and fill them in.
 
-   > Read AGENTS.md. Using everything you already know about me from our past chats and memory,
-   > fill in this folder: who I am, what I run, how I talk, my rules, what I'm working on, and
-   > the calls I've made. Mark anything you guessed. Then run the interview-me skill and ask me
-   > only about what's still blank.
+3. **Let your AI fill it in.** If you've used ChatGPT or Claude before, it already knows a lot
+   about you. Paste this:
 
-   New to AI, or want a clean start? Paste this instead: "Read AGENTS.md and run the
-   interview-me skill. Ask me one question at a time."
-4. **Add your style.** If you have a design system, a website or a brand guide, paste this:
+   > Fill in this folder with everything you already know about me from our past chats. Mark
+   > what you guessed. Then run interview-me and ask me about what's still blank.
 
-   > Read AGENTS.md and run the design-guide skill. Here's my [website link / brand guide].
-   > Turn it into my design guide in DESIGN.md.
+   New to AI, or want to start fresh? Paste this instead: "Run the interview-me skill. Ask me
+   one question at a time."
 
-   No brand yet? Just say "run the design-guide skill" and it interviews you.
-5. **Test it.** In a new chat, ask: "Read AGENTS.md and tell me who I am and what's stuck." If
-   the answer is right, it works.
+   A **skill** is a saved set of steps for one job. interview-me is the one that asks you
+   questions and writes your answers into the right files.
 
-If your agent can't write files (most phone and chat apps), it gives you each finished file
-instead: save each one into your project in place of the blank one.
+4. **Add your look.** Have a website, a brand guide, or a screenshot of a style you like? Paste
+   this:
 
-Later, fill in the team section in `AGENTS.md` once you have more than one agent, and add a rule
-to `context/rules.md` every time an agent does something you didn't want.
+   > Run the design-guide skill. Here's my [website / brand guide / screenshot]. Turn it into
+   > my design guide in DESIGN.md.
 
-## Where to keep it
+   No brand yet? Just say "Run the design-guide skill" and it asks you a few questions instead.
+
+5. **Test it.** Start a new chat in the same project and ask: "Who am I, and what's stuck?" If
+   the answer sounds like you, it works.
+
+If your AI can't save files (most phone and chat apps can't), it shows you each finished file
+instead. Save each one into your project in place of the blank one with the same name.
+
+## What's in the folder
+
+You don't need to open these yourself. Your AI reads and updates them.
+
+| File | What it's for |
+|---|---|
+| `AGENTS.md` | The front page. Tells your AI what to read first and where everything is |
+| `context/me.md` | Who you are, what you do, how you talk |
+| `context/rules.md` | Your rules, like "nothing leaves without my yes" |
+| `STATE.md` | What's happening right now: what's live, what's stuck, what's next |
+| `DECISIONS.md` | Choices you've made and why, so your AI stops asking again |
+| `DESIGN.md` | Your look: colors, fonts and the words you use |
+| `inbox.md` | Ideas and to-dos to look at later |
+| `notes/` | One page per person, company or project |
+| `skills/` | Saved steps for jobs you do more than once |
+| `scripts/` | The page that draws your brain map (see below) |
+
+`CLAUDE.md` just points Claude to `AGENTS.md`, so every AI app reads the same thing.
+
+## After today
+
+- **When your AI does something you didn't want,** tell it "add a rule" and say what. It goes
+  in `context/rules.md`, so it doesn't happen again.
+- **When you make a decision,** tell your AI. It writes it in `DECISIONS.md`.
+- **When you add a second AI helper** (one for email, one for social posts, and so on), fill in
+  the team section in `AGENTS.md`. Give each helper one job.
+
+## Using a phone
+
+1. On this page, tap **Code**, then **Download ZIP**. Tap the ZIP in your Files app to unzip
+   it.
+2. In the Claude or ChatGPT app, make a Project and add these files: `AGENTS.md`, `STATE.md`,
+   `DECISIONS.md`, `context/me.md` and `context/rules.md`. Add `DESIGN.md` when you get to your
+   look.
+3. Free ChatGPT holds five files per project, so there, paste your finished design guide into
+   the project's instructions instead.
+
+On a phone your AI can read the files but can't save changes. When it updates a file, save the
+new version into the Project yourself.
+
+## Other ways to keep it
 
 Pick one. You can move later.
 
-- **On your phone (Claude or ChatGPT app):** download the ZIP (on this page: **Code**, then
-  **Download ZIP**), tap it in your Files app to unzip it, then make a Project in the app and
-  add five files: `AGENTS.md`, `STATE.md`, `DECISIONS.md`, `context/me.md` and
-  `context/rules.md`, plus `DESIGN.md` when you get to your style. Free ChatGPT holds five
-  files per project, so there, put your finished design guide in the project's instructions. Your agent can read them but can't
-  save changes back, so when it updates a file, save the new version into the Project yourself.
-- **ChatGPT or Claude on a computer:** keep the folder on your desktop, then make a project in
-  Codex (in the ChatGPT app) or Claude Cowork that points at the folder. The agent writes
-  straight into the files, and can draw on your past chats where the app's memory is on.
-- **Claude Code:** open Claude Code in this folder. It reads `CLAUDE.md`, which points to `AGENTS.md`.
-- **Codex and most other coding agents:** open them in this folder. They read `AGENTS.md` on their own.
-- **On GitHub:** click **Use this template** for a private copy, then clone it wherever your
-  agent runs.
-- **Several apps at once:** a private GitHub repo. Every app clones it, and each one pulls
-  before it reads and pushes after it writes.
+- **Claude Code:** open Claude Code in this folder. It reads `CLAUDE.md`, which points to
+  `AGENTS.md`.
+- **Codex and most other coding tools:** open them in this folder. They read `AGENTS.md` on
+  their own.
+- **GitHub** (a website that stores folders like this one online, with their history): click
+  **Use this template** at the top of this page for your own private copy, then copy it to
+  wherever your AI runs.
+- **Several AI apps at once:** keep it as a private GitHub copy. Each app gets the latest
+  version before it reads, and saves its changes back after it writes.
 
 ## See your brain (on a computer)
 
-Ask your agent to "show me my brain". It runs the brain-map skill and makes one file,
-`brain.html`, styled with your `DESIGN.md`. Double-click it to open it in your browser:
-nothing to install.
+Ask your AI to "show me my brain". It runs the brain-map skill and makes one file,
+`brain.html`, in your colors from `DESIGN.md`. Double-click it to open it in your web browser.
+Nothing to install.
 
 It draws every file as a glowing dot and every link between files as a line, in 3D. Your core
 files sit big in the middle, with notes orbiting in groups by folder. Click a dot to read the
-file, or press **Notes** to hide the notes and see just the core. It needs an internet connection to draw, and the page stays on your
-computer.
+file, or press **Notes** to hide the notes and see just the core. It needs an internet
+connection to draw, and the page stays on your computer.
 
-## Keep it small
+## Keep it tidy
 
-- One fact lives in one place. If two files disagree, fix one of them.
-- `STATE.md` holds only what's true now: update the lines that changed and the date. Keep it
-  under a page.
-- `DECISIONS.md` is added to, never edited. Newest on top.
-- No passwords, API keys or card numbers in here, ever. Use a password manager.
-- When an agent couldn't find something it needed, add a line to the table in `AGENTS.md`
-  so the next one can.
+- Each fact lives in one place. If two files disagree, fix one of them.
+- `STATE.md` holds only what's true now. Update the lines that changed and the date at the
+  top. Keep it under a page.
+- `DECISIONS.md` only gets added to, never edited. Newest on top.
+- Never put passwords, API keys or card numbers in here. Use a password manager.
+- If your AI couldn't find something it needed, have it add a line to the table in
+  `AGENTS.md` so it finds it next time.
 
 ## Want help?
 
