@@ -21,7 +21,7 @@ folder here too, so every agent app can use them.
 | Skill | What it does |
 |---|---|
 | [interview-me](interview-me/SKILL.md) | Fills in this folder by interviewing you one question at a time, or from your past chats first. Run it first |
-| [design-guide](design-guide/SKILL.md) | Turns your website, brand guide or screenshots into DESIGN.md, so everything comes out on brand |
+| [design-guide](design-guide/SKILL.md) | Writes your brand guide into DESIGN.md (colors, fonts, logo, voice, do's and don'ts) from your website, brand or a few questions |
 | [morning-brief](morning-brief/SKILL.md) | A short morning summary of today's calendar, what needs a reply, and what's stuck |
 | [brain-map](brain-map/SKILL.md) | A 3D map of this folder: every file, and the links between them |
 | [content-harness](content-harness/SKILL.md) | A content week end to end: topics, what to film, raw takes into captioned versions, optional graphics polish, then a board you approve |

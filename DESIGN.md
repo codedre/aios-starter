@@ -1,8 +1,8 @@
 # Design guide
 
-How everything I make should look, so anything an agent makes comes out on brand.
-Fill it in with the `design-guide` skill: point it at your website, a brand guide or a few
-screenshots, or let it interview you.
+My brand guide: how everything I make should look and sound, so anything an agent makes comes
+out on brand. Fill it in with the `design-guide` skill: point it at your website, a brand guide
+or a few screenshots, or let it interview you.
 
 ## Feel
 
@@ -20,8 +20,20 @@ Three to five words for how my brand should feel:
 
 ## Fonts
 
-- Headings:
-- Body:
+- Headings: (fallback: )
+- Body: (fallback: )
+
+## Logo
+
+- Where the files are:
+- On light backgrounds use:
+- On dark backgrounds use:
+- Never:
+
+## Voice and tone
+
+- How I sound:
+- An example sentence in my voice:
 
 ## Words
 
