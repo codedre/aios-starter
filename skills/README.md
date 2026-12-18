@@ -24,6 +24,7 @@ folder here too, so every agent app can use them.
 | [design-guide](design-guide/SKILL.md) | Writes your brand guide into DESIGN.md (colors, fonts, logo, voice, do's and don'ts) from your website, brand or a few questions |
 | [morning-brief](morning-brief/SKILL.md) | A short morning summary of today's calendar, what needs a reply, and what's stuck |
 | [brain-map](brain-map/SKILL.md) | A 3D map of this folder: every file, and the links between them |
+| [content-harness](content-harness/SKILL.md) | A content week end to end: topics, what to film, raw takes into captioned versions, optional graphics polish, then a board you approve |
 | [make-reel](make-reel/SKILL.md) | Raw clips into a captioned video in your brand colors, then five hook versions to test |
 | [ig-reel](ig-reel/SKILL.md) | One idea into a Reel: hooks scored, script, on-screen text and timing |
 | [ig-caption](ig-caption/SKILL.md) | The caption, checked, with what the feed shows before "... more" |

@@ -88,6 +88,7 @@ Say the skill's name to your AI, like "Run make-reel".
 |---|---|
 | `interview-me` | Asks you questions and fills in this folder |
 | `design-guide` | Writes your brand guide into `DESIGN.md`, from your website, your brand or a few questions |
+| `content-harness` | Runs a content week: picks topics, tells you what to film, turns your raw takes into captioned versions in your brand, and gives you a board to approve before anything goes out |
 | `make-reel` | Turns raw phone clips into a short video with captions in your brand colors and B-roll. Then makes five versions with different hooks to post as trial reels |
 | `ig-reel` | Writes a Reel from one idea: three hooks, scored, then the script and on-screen text |
 | `ig-caption` | Writes the caption and shows you what people see before "... more" |
